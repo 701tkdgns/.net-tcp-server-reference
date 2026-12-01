@@ -1,0 +1,11 @@
+@SaeaChatServer_HostAddress = http://localhost:5208
+
+GET {{SaeaChatServer_HostAddress}}/health/
+Accept: application/json
+
+###
+
+GET {{SaeaChatServer_HostAddress}}/rooms/stats
+Accept: application/json
+
+###
