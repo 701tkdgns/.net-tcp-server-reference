@@ -1,4 +1,4 @@
-﻿namespace Wire;
+﻿namespace TcpServer.Protocol;
 
 public enum Kind:ushort
 {

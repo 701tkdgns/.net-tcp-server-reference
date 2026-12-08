@@ -7,6 +7,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Wire/Wire.csproj"></ProjectReference>
+    <ProjectReference Include="../../src/TcpServer.Protocol/TcpServer.Protocol.csproj"></ProjectReference>
   </ItemGroup>
 </Project>

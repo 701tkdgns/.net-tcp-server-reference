@@ -1,5 +1,5 @@
 ﻿using Server;
-using Wire;
+using TcpServer.Protocol;
 
 namespace Chat.Server;
 

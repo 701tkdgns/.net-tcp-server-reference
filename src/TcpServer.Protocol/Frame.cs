@@ -1,7 +1,7 @@
 ﻿using System.Buffers.Binary;
 using System.Text.Json;
 
-namespace Wire;
+namespace TcpServer.Protocol;
 public static class Frame
 {
     public const int HeaderSize = 8;

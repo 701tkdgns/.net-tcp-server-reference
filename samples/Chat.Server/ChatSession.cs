@@ -2,7 +2,7 @@
 using System.Net.Sockets;
 using System.Text.Json;
 using System.Threading.Channels;
-using Wire;
+using TcpServer.Protocol;
 
 namespace Server;
 

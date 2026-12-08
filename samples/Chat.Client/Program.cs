@@ -1,5 +1,5 @@
-﻿using System.Net.Sockets;
-using Wire;
+﻿using TcpServer.Protocol;
+using System.Net.Sockets;
 
 string host = args.ElementAtOrDefault(0) ?? "127.0.0.1";
 int port = args.Length > 1 ? int.Parse(args[1]) : 7070;
