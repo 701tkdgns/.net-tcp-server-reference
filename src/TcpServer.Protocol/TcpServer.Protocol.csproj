@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Serialization\" />
+    <Folder Include="Packets\" />
+  </ItemGroup>
+
 </Project>
