@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace TcpServer.Core.Abstractions
+﻿using TcpServer.Protocol.Packets;
+namespace TcpServer.Core.Abstractions;
+public interface ISessionHandler
 {
-    internal interface ISessionHandler
-    {
-    }
+    public ValueTask OnPacketReceivedAsync(ISession session, Packet packet, CancellationToken token);
+    public ValueTask OnDisconnectedAsync(ISession session);
 }
