@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TcpServer.Protocol\TcpServer.Protocol.csproj" />
+  </ItemGroup>
+
 </Project>
