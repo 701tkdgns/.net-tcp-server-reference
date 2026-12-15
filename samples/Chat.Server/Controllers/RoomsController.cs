@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Chat.Server.Rooms;
+using Microsoft.AspNetCore.Mvc;
 
-namespace Server.Controller;
+namespace Chat.Server.Controllers;
 
 [ApiController]
 [Route("rooms")]

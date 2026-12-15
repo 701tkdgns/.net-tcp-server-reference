@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Server.Controller;
+namespace Chat.Server.Controllers;
 
 [ApiController]
 [Route("health")]
