@@ -10,6 +10,10 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.20" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/TcpServer.Protocol/TcpServer.Protocol.csproj"></ProjectReference>
+    <ProjectReference Include="../../src/TcpServer.Protocol/TcpServer.Protocol.csproj" />
+    <ProjectReference Include="../../src/TcpServer.Core/TcpServer.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/ChatPackets.cs" Link="Packets/ChatPackets.cs" />
   </ItemGroup>
 </Project>

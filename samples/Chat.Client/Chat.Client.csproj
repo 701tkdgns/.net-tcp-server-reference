@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/TcpServer.Protocol/TcpServer.Protocol.csproj"></ProjectReference>
+    <Compile Include="../Shared/ChatPackets.cs" Link="Shared/ChatPackets.cs"></Compile>
   </ItemGroup>
 </Project>

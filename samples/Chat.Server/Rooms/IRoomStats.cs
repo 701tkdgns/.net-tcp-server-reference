@@ -1,4 +1,4 @@
-﻿namespace Server;
+﻿namespace Chat.Server.Rooms;
 
 public interface IRoomStats
 {
