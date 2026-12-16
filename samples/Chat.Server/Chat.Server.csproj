@@ -14,6 +14,6 @@
     <ProjectReference Include="../../src/TcpServer.Core/TcpServer.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Shared/ChatPackets.cs" Link="Packets/ChatPackets.cs" />
+    <Compile Include="../Shared/ChatPackets.cs" Link="Shared/ChatPackets.cs"></Compile>
   </ItemGroup>
 </Project>

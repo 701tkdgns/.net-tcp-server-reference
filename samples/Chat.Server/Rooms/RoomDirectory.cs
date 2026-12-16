@@ -1,6 +1,5 @@
 ﻿using Chat.Shared;
 using TcpServer.Core.Abstractions;
-using ISession = TcpServer.Core.Abstractions.ISession;
 
 namespace Chat.Server.Rooms;
 
@@ -9,16 +8,16 @@ internal sealed class RoomDirectory : IRoomStats
     private readonly record struct RoomKey(string Channel, string Room);
     private sealed record Member(RoomKey Key, string Name);
     private readonly object gate = new();
-    private readonly Dictionary<RoomKey, HashSet<ISession>> rooms = new();
-    private readonly Dictionary<ISession, Member> members = new();
+    private readonly Dictionary<RoomKey, HashSet<ITcpSession>> rooms = new();
+    private readonly Dictionary<ITcpSession, Member> members = new();
 
     private static bool Valid(string? value, int max) =>
         !string.IsNullOrWhiteSpace(value) && value.Length <= max && !value.Any(char.IsControl);
 
-    private static void Error(ISession session, string text) =>
+    private static void Error(ITcpSession session, string text) =>
         session.TryEnqueue(ChatFrame.Encode(Kind.Error, new Notice(text)));
 
-    public void Join(ISession session, Join request)
+    public void Join(ITcpSession session, Join request)
     {
         if (!Valid(request.Channel, 24) || !Valid(request.Room, 24) || !Valid(request.Name, 20))
         {
@@ -49,7 +48,7 @@ internal sealed class RoomDirectory : IRoomStats
         }
     }
 
-    public void Publish(ISession sender, Say request)
+    public void Publish(ITcpSession sender, Say request)
     {
         if (!Valid(request.Text, 512)) 
         { 
@@ -72,13 +71,16 @@ internal sealed class RoomDirectory : IRoomStats
         }
     }
 
-    public void Leave(ISession session, bool acknowledge)
+    public void Leave(ITcpSession session, bool acknowledge)
     {
         lock (gate)
         {
             if (!members.Remove(session, out var member))
             {
-                //if (acknowledge) session.Error("No active room.");
+                if (acknowledge)
+                {
+                    Error(session, "No active room.");
+                }
                 return;
             }
             var peers = rooms[member.Key];

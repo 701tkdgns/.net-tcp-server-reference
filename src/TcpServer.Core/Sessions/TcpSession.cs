@@ -6,16 +6,16 @@ using TcpServer.Protocol;
 using TcpServer.Protocol.Serialization;
 namespace TcpServer.Core.Sessions;
 
-internal sealed class TcpSession : ISession
+internal sealed class TcpSession : ITcpSession
 {
     private readonly Socket _socket;
-    private readonly ISessionHandler _handler;
+    private readonly ITcpSessionHandler _handler;
     private readonly SendQueue _outgoing;
     private int _closed;
     public Guid Id { get; } = Guid.NewGuid();
     public string RemoteAddress { get; }
 
-    public TcpSession(Socket socket, ISessionHandler handler, int queueCapacity)
+    public TcpSession(Socket socket, ITcpSessionHandler handler, int queueCapacity)
     {
         _socket = socket;
         _handler = handler;

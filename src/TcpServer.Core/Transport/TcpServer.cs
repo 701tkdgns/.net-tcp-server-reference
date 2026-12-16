@@ -5,7 +5,7 @@ using TcpServer.Core.Options;
 using TcpServer.Core.Sessions;
 
 namespace TcpServer.Core.Transport;
-public sealed class TcpServer(TcpServerOptions options, ISessionHandler handler, Action<Exception>? reportError = null)
+public sealed class TcpServer(TcpServerOptions options, ITcpSessionHandler handler, Action<Exception>? reportError = null)
 {
     public async Task RunAsync(CancellationToken stopping)
     {
