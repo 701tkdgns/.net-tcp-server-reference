@@ -1,10 +1,9 @@
 ﻿using System.Net;
 using TcpServer.Core.Abstractions;
 using TcpServer.Core.Options;
-using TcpServer.Core.Transport;
 namespace Chat.Server.Hosting;
-
-internal sealed class TcpServerHostedService(ISessionHandler handler, IConfiguration config, ILogger<TcpServerHostedService> log) : BackgroundService
+using TcpServerInstance = global::TcpServer.Core.Transport.TcpServer;
+internal sealed class TcpServerHostedService(ITcpSessionHandler handler, IConfiguration config, ILogger<TcpServerHostedService> log) : BackgroundService
 {
     protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -16,7 +15,7 @@ internal sealed class TcpServerHostedService(ISessionHandler handler, IConfigura
             MaxConnections = config.GetValue("Chat:MaxConnections", 256),
             SendQueueCapacity = config.GetValue("Chat:SendQueueCapacity", 64)
         };
-        var server = new TcpServer(options, handler, ex => log.LogDebug(ex, "TCP session closed"));
+        var server = new TcpServerInstance(options, handler, ex => log.LogDebug(ex, "TCP session closed"));
         log.LogInformation("Starting TCP server on {Address}:{Port}", options.Address, options.Port);
         return server.RunAsync(stoppingToken);
     }

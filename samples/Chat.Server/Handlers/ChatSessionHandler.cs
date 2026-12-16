@@ -3,12 +3,11 @@ using Chat.Server.Rooms;
 using Chat.Shared;
 using TcpServer.Core.Abstractions;
 using TcpServer.Protocol.Packets;
-using ISession = TcpServer.Core.Abstractions.ISession;
 namespace Chat.Server.Handlers;
 
-internal sealed class ChatSessionHandler(RoomDirectory rooms) : ISessionHandler
+internal sealed class ChatSessionHandler(RoomDirectory rooms) : ITcpSessionHandler
 {
-    public ValueTask OnPacketReceivedAsync(ISession session, Packet packet, CancellationToken token)
+    public ValueTask OnPacketReceivedAsync(ITcpSession session, Packet packet, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
         switch((Kind)packet.Opcode)
@@ -31,7 +30,7 @@ internal sealed class ChatSessionHandler(RoomDirectory rooms) : ISessionHandler
         return ValueTask.CompletedTask;
     }
 
-    public ValueTask OnDIsconnectedAsync(ISession session)
+    public ValueTask OnDisconnectedAsync(ITcpSession session)
     {
         rooms.Leave(session, acknowledge: false);
         return ValueTask.CompletedTask;

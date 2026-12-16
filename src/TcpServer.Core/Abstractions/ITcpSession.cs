@@ -1,5 +1,5 @@
 namespace TcpServer.Core.Abstractions;
-public interface ISession
+public interface ITcpSession
 {
     public Guid Id { get; }
     public string RemoteAddress { get; }
